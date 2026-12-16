@@ -17,5 +17,7 @@ These are private while they're in progress, and they'll appear here once they'r
 **Languages:** Python · C · C++ · Java (basic)
 
 **Elsewhere**
+- [LinkedIn](https://www.linkedin.com/in/madhav-sharma-tech/)
+- [LeetCode](https://leetcode.com/u/madhavsharmateched5000/)
 - [IPU mid-sem answer writing practice kit](https://github.com/CodeShastri0022/exam-practice-kit): a study website for IPU students
 - [Video editing portfolio](https://codeshastri0022.github.io/madhav-portfolio/)
