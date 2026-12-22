@@ -1,0 +1,178 @@
+*AIA Hinglish viva (AI-403T)*
+Hinglish concept examples – two topics at a time
+
+_*Unit I – Agents and problem solving*_
+
+Pair 1: *1.1 Agents and PEAS + 1.2 Types of agents*
+
+Agent koi bhi cheez hai jo sensors se dekhe aur actuators se kaam kare. Simple reflex agent sirf abhi dekh kar react karta hai; model-based andar memory rakhta hai; goal-based goal tak ka plan banata hai; utility-based sabse best option chunta hai; learning agent experience se behtar hota jaata hai.
+
+Example: Robot vacuum: sensor dhool dekhta hai, brush saaf karta hai (reflex). Google Maps sabse tez aur sasta raasta chunta hai (utility-based). Taxi ka PEAS: safe trip (P), roads (E), steering-brake (A), camera-GPS (S).
+
+Viva line: An agent perceives through sensors and acts through actuators; agent types range from simple reflex to learning agents.
+
+Pair 2: *1.3 Environment types + 1.4 Problem formulation*
+
+Agent kaisa banega, ye environment par depend karta hai: poora dikhta hai ya aadha, result pakka hai ya random, duniya ruki hai ya chal rahi hai. Problem solve karne se pehle use define karo: initial state, actions, transition model, goal test aur path cost.
+
+Example: Crossword: fully observable, deterministic, static. Taxi driving: partially observable, stochastic, dynamic. 8-puzzle mein state = tiles ki arrangement, action = blank ko move karna, cost = 1 per move.
+
+Viva line: A problem is defined by its initial state, actions, transition model, goal test and path cost.
+
+Pair 3: *1.5 BFS and DFS + 1.6 UCS and IDS*
+
+BFS level-by-level dhoondta hai (queue); DFS ek raaste mein gehra jaata hai (stack). UCS sabse sasta raasta pehle kholta hai. IDS dono ka best mix hai: DFS jitni kam memory, BFS jaisa complete aur optimal.
+
+Example: Party mein dost dhoondna: BFS = pehle har table ki pehli kursi dekho; DFS = ek table poori check karo phir agli. Tree A→(B,C), B→(D,E), C→(F,G): BFS A B C D E F G, DFS A B D E C F G.
+
+Viva line: BFS is complete and optimal for unit costs but uses exponential memory; IDS keeps that with only linear memory.
+
+Pair 4: *1.7 Heuristics + 1.8 Greedy and A*
+
+Heuristic ek andaaza hai ki goal kitna door hai. Greedy sirf andaaza dekhta hai, isliye galat raasta pakad sakta hai. A* asli kharcha + andaaza (f = g + h) dekhta hai, aur heuristic admissible ho to hamesha sabse sasta raasta deta hai.
+
+Example: GPS seedhi line ki doori (heuristic) dekhta hai. Notes wale graph mein greedy S–B–C–G (cost 9) deta hai, A* S–A–B–C–G (cost 8): A* jeeta.
+
+Viva line: A* expands the node with the lowest f(n) = g(n) + h(n) and is optimal when h never overestimates.
+
+Pair 5: *1.9 CSP + 1.10 Memory-bounded search*
+
+CSP mein variables ko values deni hain bina koi rule tode. Backtracking ek-ek value try karta hai; rule toota to peeche. Forward checking aur MRV kaam tez karte hain. A* ki memory problem IDA* aur SMA* solve karte hain.
+
+Example: Exam timetable: ek student ke do papers same slot mein nahi. Map colouring: A = Red, B = Green, C = Blue, D = Red.
+
+Viva line: A CSP is solved by backtracking over assignments, improved by forward checking and the MRV heuristic.
+
+_*Unit II – Machine learning basics*_
+
+Pair 6: *2.1 Learning systems + 2.2 Designing a learning system*
+
+ML matlab rules likhne ke bajaye examples se sikhana. Mitchell: task T par performance P experience E se improve ho to program seekh raha hai. System banane ke 4 faisle: training experience, target function, representation, learning algorithm.
+
+Example: Checkers khud se khelta hai (E), games jeetne ka % (P) badhta hai. Board ki value V̂(b) = w0 + w1x1 + … + w6x6, weights LMS rule se sudharte hain.
+
+Viva line: A program learns if its performance P at task T improves with experience E.
+
+Pair 7: *2.3 Supervised vs unsupervised + 2.4 Train, validation, test*
+
+Supervised mein teacher answer (label) deta hai; unsupervised mein machine khud groups dhoondti hai. Data ke teen hisse: training = padhai, validation = mock test, test = final exam (sirf ek baar).
+
+Example: Spam filter labelled mails se seekhta hai (supervised). Shop customers ko buying habits se groups mein baantti hai (unsupervised). Data kam ho to k-fold CV: har hissa ek baar test bane.
+
+Viva line: Supervised learning uses labelled data; unsupervised learning finds structure in unlabelled data.
+
+Pair 8: *2.5 Overfitting + 2.6/2.7 Linear and non-linear classifiers*
+
+Overfitting = ratta: training par perfect, naye data par fail. Underfitting = kuch seekha hi nahi. Linear classifier seedhi line kheenchta hai; jab data curve mein bata ho (XOR), tab kernel SVM ya neural network jaisa non-linear classifier chahiye.
+
+Example: Student jo sirf pichhle saal ke papers ratta maarta hai, naye sawaal par atak jaata hai: overfitting. Fix: zyada data, simple model, regularisation, pruning, early stopping.
+
+Viva line: Overfitting means low training error but high test error; it is reduced with more data, regularisation or pruning.
+
+Pair 9: *2.8 Decision trees + 2.9 Naive Bayes*
+
+Decision tree flowchart jaisa hai: har node ek sawaal, har leaf ek answer; ID3 sabse zyada information gain wala attribute pehle poochhta hai. Naive Bayes probability se decide karta hai: prior × har feature ki likelihood, maan kar ki features independent hain.
+
+Example: Play tennis: Outlook root banta hai (gain 0.246). Naye din (Sunny, Cool, High, Strong) ke liye P(Yes) = 0.205, P(No) = 0.795, toh answer No.
+
+Viva line: Naive Bayes chooses the class with the largest prior × product of likelihoods, assuming independent features.
+
+Pair 10: *2.10 kNN + 2.11 Evaluating a classifier*
+
+kNN: “jaisa sangat, waisa rang”. Naye point ke k sabse paas wale padosi dekho, majority class do. Model check karne ke liye sirf accuracy kaafi nahi; precision aur recall bhi dekho.
+
+Example: Query (2,2), k = 3: teeno padosi class A, toh A. Fraud detection mein 99% accuracy bekaar ho sakti hai agar ek bhi fraud nahi pakda: recall dekho.
+
+Viva line: kNN labels a point by a majority vote of its k nearest neighbours; it is a lazy learner.
+
+_*Unit III – Natural language processing*_
+
+Pair 11: *3.1 NLP characteristics + 3.2 Stages of NLP*
+
+NLP computer ko insaan ki bhasha samjhana sikhata hai. Mushkil isliye kyunki bhasha ambiguous, context-dependent aur hamesha badalti rehti hai. Sentence 5 stages se guzarta hai: lexical → syntactic → semantic → discourse → pragmatic.
+
+Example: Alexa ko bolo “kal subah 6 baje uthana”: shabd todo, grammar samjho, matlab nikaalo (alarm), “kal” ko aaj ki date se jodo, aur samjho ki ye request hai.
+
+Viva line: NLP proceeds through lexical, syntactic, semantic, discourse and pragmatic analysis.
+
+Pair 12: *3.3 Lexicon + 3.4 Morphology*
+
+Lexicon system ki dictionary hai: har shabd ka part of speech, features aur matlab. Morphology shabd ki banawat hai: root + prefix/suffix. Inflection grammar badalta hai (walk → walked), derivation naya shabd banata hai (happy → happiness).
+
+Example: “Unhappiness” = un + happy + ness. “Book” lexicon mein noun (kitaab) bhi hai aur verb (ticket book karna) bhi.
+
+Viva line: Morphology studies how words are built from morphemes; the lexicon stores each word’s features.
+
+Pair 13: *3.5 CFG and parse tree + 3.6 Top-down vs bottom-up*
+
+Syntax grammar check karta hai. Rules CFG mein: S → NP VP, NP → Det N, VP → V NP. Top-down S se shuru karke shabdon tak jaata hai; bottom-up shabdon se jod kar S tak. Chart parser beech ke results yaad rakhta hai.
+
+Example: “The boy ate the apple”: S ke neeche NP (the boy) aur VP (ate the apple). Shift-reduce parser shabd stack par daalta hai aur rule milte hi reduce karta hai.
+
+Viva line: Top-down parsing works from S to the words, bottom-up from the words to S.
+
+Pair 14: *3.7 Semantics + 3.8 Ambiguity*
+
+Grammar sahi hone se matlab sahi nahi hota. Semantic analysis literal matlab nikaalta hai, aksar logic mein. Ambiguity matlab ek sentence ke kai matlab: lexical, syntactic, semantic, anaphoric, pragmatic.
+
+Example: “I saw the man with the telescope”: telescope kiske paas? (syntactic). “I went to the bank”: paise wala ya nadi wala? (lexical).
+
+Viva line: Ambiguity means a sentence has more than one interpretation; it can be lexical, syntactic, semantic, anaphoric or pragmatic.
+
+Pair 15: *3.9 Discourse + pragmatics*
+
+Discourse ek sentence ko pichhle sentences se jodta hai, jaise pronoun kisko refer kar raha hai. Pragmatics bolne wale ka asli irada samajhta hai, jo literal matlab se alag ho sakta hai.
+
+Example: “Ram aaya. Woh thaka tha.” Woh = Ram (discourse). “Yahan bahut thand hai” ka matlab “khidki band karo” (pragmatics).
+
+Viva line: Discourse links a sentence to earlier ones; pragmatics finds the speaker’s intended meaning from context.
+
+_*Unit IV – Soft computing*_
+
+Pair 16: *4.1 Soft vs hard computing + 4.12 Applications*
+
+Hard computing calculator jaisa: exact input, exact answer. Soft computing insaan jaisa: “thoda garam”, “lagbhag theek” chalega. Iske 4 hisse: neural networks, fuzzy logic, genetic algorithms, probabilistic reasoning.
+
+Example: Fuzzy washing machine kapdon ki gandagi dekh kar paani aur time set karti hai. Phone ka face unlock neural network hai. Exam timetable GA bana sakta hai.
+
+Viva line: Soft computing tolerates imprecision and uncertainty to give robust, low-cost solutions.
+
+Pair 17: *4.2 Neuron model + 4.3 Perceptron*
+
+Artificial neuron: inputs × weights jodo, bias add karo, activation function se output nikaalo. Perceptron galti hone par weights ko target ki taraf khiskaata hai: w ← w + η(t − y)x. Linearly separable cheezein seekh leta hai, XOR nahi.
+
+Example: AND gate: 6 epochs ke baad w = [2, 1], b = −2. Sirf (1,1) par net = 1 > 0, baaki sab 0.
+
+Viva line: The perceptron updates its weights after each error and converges for linearly separable data such as AND, but not XOR.
+
+Pair 18: *4.4 Fuzzy sets + 4.5 Fuzzy inference*
+
+Crisp set mein 0 ya 1; fuzzy set mein 0 se 1 ke beech kuch bhi. Union = max, intersection = min, complement = 1 minus. Fuzzy system: fuzzification → IF-THEN rules → aggregation → defuzzification (centroid).
+
+Example: A = {0.2, 0.7, 1.0}, B = {0.5, 0.4, 0.8}: union {0.5, 0.7, 1.0}, intersection {0.2, 0.4, 0.8}, A’ = {0.8, 0.3, 0}. AC: “IF garmi zyada THEN fan tez”.
+
+Viva line: Fuzzy union takes the max, intersection the min, and complement one minus the membership.
+
+Pair 19: *4.6 Genetic algorithm + 4.7 Roulette wheel*
+
+GA Darwin ki evolution hai: population banao, fitness dekho, achhe parents chuno, crossover se bachche, mutation se thoda badlaav, aur repeat. Roulette wheel mein jiska fitness zyada, uska wheel par hissa bada.
+
+Example: f(x) = x² for 13, 24, 8, 19: fitness 169, 576, 64, 361 (total 1170). Probability 0.144, 0.492, 0.055, 0.309: 24 ka chance sabse zyada.
+
+Viva line: A genetic algorithm evolves solutions through selection, crossover and mutation; roulette-wheel selection picks each with probability fi / Σf.
+
+Pair 20: *4.8 Hopfield + 4.9 ART*
+
+Associative memory adhoora pattern dekh kar poora yaad karti hai. Hopfield network noisy input ko stored pattern tak le aata hai. ART naya seekhta hai bina purana bhoole: match vigilance ρ se zyada ho to purani category, warna nayi.
+
+Example: Gaane ki do line sun kar poora gaana yaad aana. Hopfield: noisy (1, 1, 1, −1) se stored (1, −1, 1, −1) wapas. ART: match 0.67; ρ = 0.7 par reject, ρ = 0.6 par accept.
+
+Viva line: A Hopfield network recalls stored patterns from noisy input; ART solves the stability–plasticity dilemma with a vigilance test.
+
+Pair 21: *4.10 k-means + 4.11 Bayesian networks*
+
+k-means k centres lekar har point ko sabse paas ke centre mein daalta hai, phir centre ko average par le jaata hai, jab tak kuch na badle. Bayesian network ek graph hai jisme har node ke saath probability table hoti hai; isse uncertainty mein reasoning hoti hai.
+
+Example: Points (1,1), (2,1), (4,3), (5,4) → centres (1.5, 1.0) aur (4.5, 3.5). Alarm baja, John aur Mary dono ne call kiya: chori ka chance 0.284. Test positive hone par bhi bimari ka chance sirf 0.1538.
+
+Viva line: k-means alternates assigning points and moving centroids; a Bayesian network is a DAG whose joint probability is the product of each node’s probability given its parents.
